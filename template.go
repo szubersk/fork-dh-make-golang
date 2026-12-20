@@ -46,7 +46,7 @@ func writeTemplates(dir, gopkg, debsrc, debLib, debProg, debversion string,
 	if err := writeDebianCopyright(dir, gopkg, u.vendorDirs, u.hasGodeps); err != nil {
 		return fmt.Errorf("write copyright: %w", err)
 	}
-	if err := writeDebianRules(dir, pkgType); err != nil {
+	if err := writeDebianRules(dir, gopkg, pkgType); err != nil {
 		return fmt.Errorf("write rules: %w", err)
 	}
 
@@ -300,7 +300,7 @@ func writeDebianCopyright(dir, gopkg string, vendorDirs []string, hasGodeps bool
 	return nil
 }
 
-func writeDebianRules(dir string, pkgType packageType) error {
+func writeDebianRules(dir string, gopkg string, pkgType packageType) error {
 	f, err := os.Create(filepath.Join(dir, "debian", "rules"))
 	if err != nil {
 		return err
@@ -318,7 +318,7 @@ func writeDebianRules(dir string, pkgType packageType) error {
 	if pkgType == typeProgram {
 		fmt.Fprintf(f, "\n")
 		fmt.Fprintf(f, "override_dh_auto_install:\n")
-		fmt.Fprintf(f, "\tdh_auto_install -- --no-source\n")
+		fmt.Fprintf(f, "\tdh_auto_install --destdir=debian/%s -- --no-source\n", gopkg)
 	}
 
 	if err := os.Chmod(filepath.Join(dir, "debian", "rules"), 0755); err != nil {
