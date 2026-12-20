@@ -87,7 +87,6 @@ func writeDebianGitIgnore(dir, debLib, debProg string, pkgType packageType) erro
 	fmt.Fprintf(f, "*.log\n")
 	fmt.Fprintf(f, "*.substvars\n")
 	fmt.Fprintf(f, "/.debhelper/\n")
-	fmt.Fprintf(f, "/_build/\n")
 	fmt.Fprintf(f, "/debhelper-build-stamp\n")
 	fmt.Fprintf(f, "/files\n")
 
@@ -310,10 +309,7 @@ func writeDebianRules(dir string, gopkg string, pkgType packageType) error {
 	fmt.Fprintf(f, "#!/usr/bin/make -f\n")
 	fmt.Fprintf(f, "\n")
 	fmt.Fprintf(f, "%%:\n")
-	fmt.Fprintf(f, "\tdh $@ --builddirectory=debian/_build --buildsystem=golang\n")
-	// Note: The above `--builddirectory=debian/_build` will eventually be obsolete
-	// in 2028+ then the dh-golang version 1.64+ that has merged
-	// https://salsa.debian.org/go-team/packages/dh-golang/-/merge_requests/26
+	fmt.Fprintf(f, "\tdh $@ --buildsystem=golang --with=golang\n")
 
 	if pkgType == typeProgram {
 		fmt.Fprintf(f, "\n")
