@@ -197,7 +197,8 @@ func writeDebianControl(dir, gopkg, debsrc, debLib, debProg string, pkgType pack
 	fprintfControlField(f, "Uploaders", []string{getDebianName() + " <" + getDebianEmail() + ">"})
 
 	builddeps := append([]string{
-		"debhelper-compat (= 13)",
+		"debhelper-compat (= 14)",
+		"dh-go",
 		"dh-sequence-golang",
 		"dpkg-build-api (= 1)",
 		"golang-any"},
