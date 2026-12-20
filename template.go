@@ -442,6 +442,7 @@ func writeDebianWatch(dir, gopkg, debsrc string, hasRelease bool, repack bool) e
 		log.Printf("Setting debian/watch to repack with suffix +ds1")
 		fmt.Fprint(f, "Repack-Suffix: +ds1\n")
 		fmt.Fprint(f, "DVersion-Mangle: auto\n")
+		fmt.Fprint(f, "UVersion-Mangle: auto\n")
 	}
 
 	return nil
