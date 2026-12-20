@@ -497,7 +497,7 @@ func writeDebianUpstreamMetadata(dir, gopkg string) error {
 }
 
 func writeDebianGitLabCI(dir string) error {
-	const gitlabciymlTmpl = `# This is a template from
+	var gitlabciymlTmpl = fmt.Sprintf(`# This is a template from
 # https://salsa.debian.org/salsa-ci-team/pipeline/-/raw/master/recipes/salsa-ci.yml
 #
 # For documentation please read https://salsa.debian.org/salsa-ci-team/pipeline
@@ -509,7 +509,12 @@ func writeDebianGitLabCI(dir string) error {
 ---
 include:
   - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/recipes/debian.yml
-`
+
+variables:
+  SALSA_CI_ENABLE_LICENSERECON: 1
+  SALSA_CI_DISABLE_WRAP_AND_SORT: 0
+  SALSA_CI_WRAP_AND_SORT_ARGS: -%s
+`, wrapAndSort)
 
 	// Write the main Salsa CI configuration file
 	f, err := os.Create(filepath.Join(dir, "debian", "salsa-ci.yml"))
